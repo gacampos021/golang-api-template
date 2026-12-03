@@ -13,6 +13,7 @@ import (
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
 	"go.mongodb.org/mongo-driver/mongo/options"
+    "golang.org/x/crypto/bcrypt"
 )
 
 func GetUsers(c *gin.Context) {
@@ -114,11 +115,16 @@ func CreateUser(c *gin.Context) {
 			return
 		}
 	}
+	
+	passHashed, err := bcrypt.GenerateFromPassword([]byte(body.Password), bcrypt.DefaultCost)
+	if err != nil {
+        panic(err)
+    }
 
 	newUser := models.User{
 		UserName: body.User,
 		Email:    body.Email,
-		Password: body.Password,
+		Password: string(passHashed),
 		Name:     body.Name,
 		Age:      body.Age,
 	}
