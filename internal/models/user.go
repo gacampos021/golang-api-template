@@ -9,4 +9,5 @@ type User struct {
 	Password string             `bson:"password"`
 	Name     string             `bson:"name"`
 	Age      int8               `bson:"age"`
+	Role     string             `bson:"role"`
 }

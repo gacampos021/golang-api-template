@@ -21,7 +21,7 @@ type AuthService struct {
 func (s *AuthService) Login(ctx context.Context, email, password string) (string, *models.User, error) {
 	user, err := s.Repo.FindByEmail(ctx, email)
 	if errors.Is(err, repository.ErrNotFound) {
-		return "", nil, ErrInvalidCredentials
+		return "", nil, errors.New("invalid email ")
 	}
 	if err != nil {
 		return "", nil, err
@@ -31,7 +31,7 @@ func (s *AuthService) Login(ctx context.Context, email, password string) (string
 		return "", nil, ErrInvalidCredentials
 	}
 
-	signed, err := s.Tokens.Generate(user.ID.Hex(), user.Email)
+	signed, err := s.Tokens.Generate(user.ID.Hex(), user.Email, user.Role)
 	if err != nil {
 		return "", nil, err
 	}

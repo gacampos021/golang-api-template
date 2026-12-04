@@ -38,13 +38,11 @@ func main() {
 	userService := &service.UserService{Repo: userRepo}
 	authService := &service.AuthService{Repo: userRepo, Tokens: tokens}
 
+	middleware.Init(tokens)
+
 	r := gin.Default()
-	routes.Register(
-		r,
-		&handler.UserHandler{Svc: userService},
-		&handler.AuthHandler{Svc: authService},
-		middleware.Auth(tokens),
-	)
+	routes.RegisterAuthRoutes(r, &handler.AuthHandler{Svc: authService})
+	routes.RegisterUserRoutes(r, &handler.UserHandler{Svc: userService})
 
 	if err := r.Run(":" + cfg.Port); err != nil {
 		log.Fatal(err)

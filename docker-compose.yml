@@ -1,0 +1,12 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env   # remova se não usar
+    develop:
+      watch:
+        - action: sync+restart
+          path: .
+          target: /app

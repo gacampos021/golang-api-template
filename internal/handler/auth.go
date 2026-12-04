@@ -26,5 +26,5 @@ func (h *AuthHandler) Login(c *gin.Context) {
 		return
 	}
 
-	c.JSON(http.StatusOK, dto.LoginResponse{Token: signed, User: user.Email})
+	c.JSON(http.StatusOK, dto.LoginResponse{Token: signed, Email: user.Email})
 }

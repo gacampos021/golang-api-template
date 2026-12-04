@@ -13,6 +13,7 @@ var ErrInvalidToken = errors.New("invalid token")
 type Claims struct {
 	UserID string `json:"user_id"`
 	Email  string `json:"email"`
+	Role   string `json:"role"`
 	jwt.RegisteredClaims
 }
 
@@ -21,11 +22,12 @@ type Manager struct {
 	TTL    time.Duration
 }
 
-func (m *Manager) Generate(userID, email string) (string, error) {
+func (m *Manager) Generate(userID, email string, role string) (string, error) {
 	now := time.Now()
 	claims := &Claims{
 		UserID: userID,
 		Email:  email,
+		Role:   role,
 		RegisteredClaims: jwt.RegisteredClaims{
 			ExpiresAt: jwt.NewNumericDate(now.Add(m.TTL)),
 			IssuedAt:  jwt.NewNumericDate(now),

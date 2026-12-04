@@ -7,5 +7,5 @@ type LoginRequest struct {
 
 type LoginResponse struct {
 	Token string `json:"token"`
-	User  string `json:"user"`
+	Email string `json:"email"`
 }
