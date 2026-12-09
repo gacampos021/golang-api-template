@@ -1,6 +1,6 @@
 # User API
 
-REST API in Go for user management, with authentication.
+Example of a REST API built in Go and integrated with MongoDB, a non-relational database, focused on secure authentication and access control.
 
 ## Running
 
