@@ -1,6 +1,7 @@
 package handler
 
 import (
+	"fmt"
 	"net/http"
 
 	"study-api/internal/dto"
@@ -67,4 +68,29 @@ func (h *UserHandler) Delete(c *gin.Context) {
 		return
 	}
 	c.JSON(http.StatusOK, gin.H{"message": "user deleted successfully"})
+}
+
+func (h *UserHandler) GetMe(c *gin.Context) {
+	userId, _ := c.Get("user_id")
+	user, err := h.Svc.Get(c.Request.Context(), userId.(string))
+	if err != nil {
+		respondError(c, err)
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"message": dto.UserResponse(user)})
+}
+
+func (h *UserHandler) ChangePermission(c *gin.Context) {
+	var req dto.ChangePermissionRequest
+	fmt.Print("printarrar")
+	if err := c.ShouldBindJSON(&req); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+	err := h.Svc.ChangePermission(c.Request.Context(), req)
+	if err != nil {
+		respondError(c, err)
+		return
+	}
+	c.JSON(http.StatusOK, "user permission has changed!")
 }

@@ -3,6 +3,7 @@ package service
 import (
 	"context"
 	"errors"
+	"fmt"
 
 	"study-api/internal/dto"
 	"study-api/internal/models"
@@ -93,6 +94,22 @@ func (s *UserService) Delete(ctx context.Context, id string) error {
 		return ErrUserNotFound
 	}
 	return err
+}
+
+func (s *UserService) ChangePermission(ctx context.Context, req dto.ChangePermissionRequest) error {
+	fmt.Println(req.ID)
+
+	oid, err := parseID(req.ID)
+	if err != nil {
+		return err
+	}
+
+	changed, err := s.Repo.ChangePermission(ctx, oid, req.Role)
+	if changed != true {
+		return err
+	}
+
+	return nil
 }
 
 func parseID(id string) (primitive.ObjectID, error) {

@@ -14,6 +14,10 @@ type UpdateUserRequest struct {
 	Name *string `json:"name"`
 	Age  *int8   `json:"age"`
 }
+type ChangePermissionRequest struct {
+	ID   string `json:"id"`
+	Role string `json:"role"`
+}
 
 type userResponse struct {
 	ID    string `json:"id"`

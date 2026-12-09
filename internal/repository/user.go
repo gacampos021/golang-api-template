@@ -76,6 +76,23 @@ func (r *UserRepository) Update(ctx context.Context, id primitive.ObjectID, fiel
 	return &user, nil
 }
 
+func (r *UserRepository) ChangePermission(ctx context.Context, id primitive.ObjectID, role string) (bool, error) {
+	var user models.User
+	err := r.Coll.FindOneAndUpdate(
+		ctx,
+		bson.M{"_id": id},
+		bson.M{"$set": bson.M{"role": role}},
+		options.FindOneAndUpdate().SetReturnDocument(options.After),
+	).Decode(&user)
+	if errors.Is(err, mongo.ErrNoDocuments) {
+		return false, ErrNotFound
+	}
+	if err != nil {
+		return false, err
+	}
+	return true, nil
+}
+
 func (r *UserRepository) Delete(ctx context.Context, id primitive.ObjectID) error {
 	result, err := r.Coll.DeleteOne(ctx, bson.M{"_id": id})
 	if err != nil {
